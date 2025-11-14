@@ -1,4 +1,7 @@
+import { StoreController } from "../controlller/StoreController";
 import { Jogo } from "./Jogo";
+
+let jogos: StoreController = new StoreController();
 
 export class Carrinho {
 
@@ -6,11 +9,11 @@ export class Carrinho {
 
     adicionarItem(jogo: Jogo): void {
         this._itens.push(jogo);
-        console.log(`O jogo "${jogo.getNome()}" foi adicionado ao carrinho.`);
+        console.log(`O jogo "${jogo.nome}" foi adicionado ao carrinho.`);
     }
 
     removerItem(nome: string): void {
-        const index = this._itens.findIndex(jogo => jogo.getNome() === nome);
+        const index = this._itens.findIndex(jogo => jogo.nome === nome);
         if (index !== -1) {
             this._itens.splice(index, 1);
             console.log(`O jogo "${nome}" foi removido do carrinho.`);
@@ -26,12 +29,12 @@ export class Carrinho {
         }
         console.log("Itens no carrinho:");
         this._itens.forEach(jogo => {
-            console.log(`- ${jogo.getNome()} - R$${jogo.getPreco().toFixed(2)}`);
+            console.log(`- ${jogo.nome} - R$${jogo.preco.toFixed(2)}`);
         });
     }
 
     calcularTotal(): number {
-        return this._itens.reduce((total, jogo) => total + jogo.getPreco(), 0);
+        return this._itens.reduce((total, jogo) => total + jogo.preco, 0);
     }
 
     finalizarCompra(): void {

@@ -1,4 +1,4 @@
-export class Jogo {
+export abstract class Jogo {
 
     private _nome: string;
     private _preco: number;
@@ -13,35 +13,35 @@ export class Jogo {
         this._genero = genero;
     }
 
-    public getNome(): string {
+    public get nome(): string {
         return this._nome;
     }
 
-    public getPreco(): number {
+    public get preco(): number {
         return this._preco;
     }
 
-    public getPlataforma(): number {
+    public get plataforma(): number {
         return this._plataforma;
     }
 
-    public getGenero(): string {
+    public get genero(): string {
         return this._genero;
     }
 
-    public setNome(nome: string): void {
+    public set nome(nome: string) {
         this._nome = nome;
     }
 
-    public setPreco(preco: number): void {
+    public set preco(preco: number) {
         this._preco = preco;
     }
 
-    public setPlataforma(plataforma: number): void {
+    public set plataforma(plataforma: number) {
         this._plataforma = plataforma;
     }
 
-    public setGenero(genero: string): void {
+    public set genero(genero: string) {
         this._genero = genero;
     }
 

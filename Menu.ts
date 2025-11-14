@@ -1,8 +1,13 @@
 import readlinesync = require('readline-sync');
+import { Jogo } from "./src/models/Jogo";
 
 export function main() {
 
     let opcao: number;
+
+    const jogo: Jogo = new Jogo("The Witcher 3", 99.90, 1, "RPG");
+    jogo.exibirDetalhes();
+
 
     while (true) {
         console.log("*****************************************************");
@@ -11,13 +16,16 @@ export function main() {
         console.log("                                                     ");
         console.log("*****************************************************");
         console.log("                                                     ");
-        console.log("              1 - Cadastrar Novo Jogo                ");
-        console.log("              2 - Listar todos os Jogos              ");
-        console.log("              3 - Buscar Jogo por Nome               ");
-        console.log("              4 - Editar Jogo por Nome               ");
-        console.log("              5 - Deletar Jogo por Nome              ");
-        console.log("              6 - Comprar Jogos                      ");
-        console.log("              0 - Sair                               ");
+        console.log("            1 - Cadastrar Novo Jogo                  ");
+        console.log("            2 - Listar todos os Jogos                ");
+        console.log("            3 - Buscar Jogo por Nome                 ");
+        console.log("            4 - Editar um Jogo                       ");
+        console.log("            5 - Deletar um Jogo                      ");
+        console.log("            6 - Adicionar Jogo ao Carrinho           ");
+        console.log("            7 - Remover Jogo do Carrinho             ");
+        console.log("            8 - Listar Itens do Carrinho             ");
+        console.log("            9 - Finalizar Compra                     ");
+        console.log("            0 - Sair                                 ");
         console.log("                                                     ");
         console.log("*****************************************************");
         

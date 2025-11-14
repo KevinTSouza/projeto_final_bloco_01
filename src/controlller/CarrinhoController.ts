@@ -41,4 +41,13 @@ export class CarrinhoController implements RepositoryCarrinho {
         console.log(`Compra finalizada. Total a pagar: R$${total.toFixed(2)}`);
         this.listarItensCarrinho = [];
     }
+
+    public buscarNoCarrinho(nome: string): Jogo | null {
+        for (let jogo of this.listarItensCarrinho) {
+            if (jogo.nome === nome) {
+                return jogo;
+            }
+        }
+        return null;
+    }
 }

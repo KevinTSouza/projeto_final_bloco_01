@@ -26,7 +26,7 @@ export class StoreController implements RepositoryJogos {
             console.log(`Jogo "${nome}" não encontrado.`);
         }
     }
-
+/*
     atualizar(jogo: Jogo): void {
         let buscarJogo = this.buscarNoArray(jogo.nome);
         if (buscarJogo != null) {
@@ -34,6 +34,13 @@ export class StoreController implements RepositoryJogos {
             console.log("O jogo foi atualizado com sucesso!")
         } else {
             console.log("O jogo não foi encontrado.")
+        }
+    }
+*/
+    atualizar(nome: string, novoPreco: number, jogo: Jogo): void {
+        let buscarJogo = this.buscarNoArray(nome);
+        if (buscarJogo != null) {
+            jogo.preco = novoPreco;
         }
     }
 

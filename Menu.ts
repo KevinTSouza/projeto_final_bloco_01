@@ -118,8 +118,9 @@ export function main() {
 
                 let jogo = jogos.buscarNoArray(nome);
                 if (jogo != null) {
-                    preco = readlinesync.questionFloat("Digite o novo preço do jogo: ");
-                    // em progreço
+                    const novoPreco = readlinesync.questionFloat("Digite o novo preço do jogo: ");
+                    jogos.atualizar(nome, novoPreco, jogo);
+                    console.log(`O preço do jogo ${nome} foi alterado com Sucesso!!`)
                 }
                 keyPress();
                 break;
@@ -143,14 +144,20 @@ export function main() {
             case 7:
                 console.log("Remover Jogo do Carrinho");
                 nome = readlinesync.question("Digite o nome do jogo: ");
+                let removeItem = carrinho.buscarNoCarrinho(nome);
+                if (removeItem != null) {
+                    carrinho.removerItem(nome);
+                }
                 keyPress();
                 break;
             case 8:
                 console.log("Listar Itens do Carrinho");
+                carrinho.listarItens();
                 keyPress();
                 break;
             case 9:
                 console.log("Finalizar Compra");
+                carrinho.finalizarCompra()
                 keyPress();
                 break;
             default:
